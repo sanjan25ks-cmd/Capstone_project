@@ -1,22 +1,38 @@
 
-const API_URL = "https://capstone-project-1-k4ze.onrender.com/";
+const API_URL = "https://capstone-project-1-k4ze.onrender.com";
 
 export const apiRequest = async (endpoint, options = {}) => {
-  const response = await fetch(`${API_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      "Content-Type": "application/json",
-      ...options.headers,
-    },
-  });
+  try {
+    const response = await fetch(`${API_URL}${endpoint}`, {
+      ...options,
+      headers: {
+        "Content-Type": "application/json",
+        ...options.headers,
+      },
+    });
 
-  const data = await response.json();
+    const text = await response.text();
 
-  if (!response.ok) {
-    throw new Error(data.message || "API Error");
+    let data;
+
+    try {
+      data = text ? JSON.parse(text) : {};
+    } catch {
+      throw new Error(
+        `Server returned invalid response. Status: ${response.status}`
+      );
+    }
+
+    if (!response.ok) {
+      throw new Error(data.message || `API Error: ${response.status}`);
+    }
+
+    return data;
+
+  } catch (error) {
+    console.error("API Request Error:", error);
+    throw error;
   }
-
-  return data;
 };
 
 // 1. Register

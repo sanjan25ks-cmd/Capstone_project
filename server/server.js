@@ -13,7 +13,7 @@ app.use(express.json());
 // MONGODB CONNECTION
 
 
-mongoose.connect("mongodb://127.0.0.1:27017/StudyplannerDB")
+mongoose.connect("mongodb+srv://sanjanaks177_db_user:Bl5VoJeFTGodoGwq@cluster0.tiikhds.mongodb.net/StudyplannerDB")
     .then(() => {
         console.log("MongoDB Connected Successfully!");
     })
